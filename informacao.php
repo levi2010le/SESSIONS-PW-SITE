@@ -15,6 +15,14 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
   header("Location: index.php");
   exit();
 }
+
+// Encerrar
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['encerrar'])) {
+  session_unset();
+  session_destroy();
+  header("Location: index.php");
+  exit();
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -60,7 +68,7 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
         }
         .card{
             width: 419px;
-            height: 370px;
+            height: 420px;
             margin-top: 20px;
             margin-bottom:30px;
             border-radius: 20px;
@@ -97,7 +105,7 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
         .toggle-password {
             position: absolute;
             right: 12px;
-            top: 50%;
+            top: 30%;
             transform: translateY(-50%);
             cursor: pointer;
             color: #002776;
@@ -105,6 +113,13 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
             border: none;
             font-size: 18px;
             padding: 0;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
         }
 
         .btnEnviar{
@@ -115,7 +130,6 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
             border-radius: 8px;
             color: #002776;
             font-weight: bold;
-            margin-top:30px;
         }
 
         .btnEnviar:hover{
@@ -124,10 +138,26 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
             transition: all 0.4s ease-in-out;
         }
 
+        .btnEncerrar {
+            background-color: #DC3545;
+            width: 100%;
+            height: 45px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btnEncerrar:hover {
+            background-color: #c82333;
+            transform: scale(0.99);
+            transition: all 0.4s ease-in-out;
+        }
+
         @media (min-width: 1529px) {
             .card{
                 width: 519px;
-                height: 395px;
+                height: 450px;
                 margin-top: 30px;
             }
 
@@ -148,9 +178,16 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
                 padding-right: 40px;
             }
 
-            .btnEnviar{
+            .button-group {
+                margin-top: 25px;
+            }
+
+            .btnEnviar {
                 height: 50px;
-                margin-top:25px;
+            }
+
+            .btnEncerrar {
+                height: 50px;
             }
 
             .logo{
@@ -172,7 +209,7 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
 <div class="card">
     <div class="card-body">
         <h2 class="libertinus-mono-regular" style="color: #002776;">Suas informações</h2>
-        <form action="index.php" method="post">
+        <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
             <label for="email">E-mail</label>
             <input type="email" id="email" name="email" value="isaque@gmail.com" readonly>
 
@@ -184,9 +221,14 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
                 </button>
             </div>
 
-            <button type="submit" name="submit" class="btnEnviar" href="home.php">
-                voltar
-            </button>
+            <div class="button-group">
+                <button type="submit" name="voltar" class="btnEnviar">
+                    voltar
+                </button>
+                <button type="submit" name="encerrar" class="btnEncerrar">
+                    encerrar
+                </button>
+            </div>
         </form>
     </div>
 </div>
