@@ -16,7 +16,13 @@ if (time() - $_SESSION['inicio'] >= $tempo_limite) {
   exit();
 }
 
-// Encerrar
+// "Voltar"
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['voltar'])) {
+  header("Location: home.php");
+  exit();
+}
+
+// "Encerrar"
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['encerrar'])) {
   session_unset();
   session_destroy();
